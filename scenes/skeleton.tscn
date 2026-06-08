@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cmpcdih7c0a76"]
+
+[ext_resource type="Script" uid="uid://bw64rx4oo8wvr" path="res://scripts/skeleton.gd" id="1_ivqcw"]
+[ext_resource type="Texture2D" uid="uid://c3ojeyi0dufdr" path="res://assets/FREE_SkeletonPack_ByPhewcumber/Default/Idle/Sword/Skeleton_Default_Idle_Sword+Shield.png" id="1_txkty"]
+[ext_resource type="PackedScene" uid="uid://bqtpf4inxa177" path="res://scenes/killzone.tscn" id="2_ivqcw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnirc"]
+atlas = ExtResource("1_txkty")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pgwy"]
+atlas = ExtResource("1_txkty")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssl1b"]
+atlas = ExtResource("1_txkty")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4hcs"]
+atlas = ExtResource("1_txkty")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haw2w"]
+atlas = ExtResource("1_txkty")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0f3v"]
+atlas = ExtResource("1_txkty")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrus2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnirc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pgwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssl1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4hcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haw2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0f3v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7e1v2"]
+
+[node name="skeleton" type="Node2D" unique_id=508589324]
+script = ExtResource("1_ivqcw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1197090793]
+position = Vector2(0, -17)
+sprite_frames = SubResource("SpriteFrames_xrus2")
+autoplay = "default"
+frame_progress = 0.966451
+flip_h = true
+
+[node name="killzone" parent="." unique_id=2093421737 instance=ExtResource("2_ivqcw")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1193158303]
+position = Vector2(0, -14)
+shape = SubResource("CapsuleShape2D_7e1v2")
+
+[node name="RayCast2Dleft" type="RayCast2D" parent="." unique_id=12934969]
+position = Vector2(0, -12)
+target_position = Vector2(-24, 0)
+
+[node name="RayCast2Dright" type="RayCast2D" parent="." unique_id=1768317328]
+position = Vector2(0, -12)
+target_position = Vector2(23, 0)
